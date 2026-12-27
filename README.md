@@ -56,9 +56,24 @@ Times are whole minutes after midnight in one local day. Intervals include their
 
 Each accepted change appends a numbered event. The current view selects the latest revision per ticket. Reusing an old revision raises `VisitError`. The queue uses ticket order to break ties. One connection serves a single simulation, with no background clock, persistent audit storage, multi-user locking or authentication. Closing the day discards its contents.
 
+## Find the free slots
+
+Run `python -m examples.free_intervals` from the repository root. The
+[worked example](examples/free_intervals.py) uses only `Day.history()`:
+it moves the second of two adjacent CT-1 bookings and cancels the first.
+The free intervals between 09:00 and 11:00 are:
+
+```text
+09:00–10:00
+10:30–11:00
+```
+
+A move leaves the old booking in the history, so select the latest revision
+of each ticket *before* filtering by room or cancellation status.
+
 ## Roadmap
 
-- [ ] Add an exercise measuring free intervals around a cancelled booking.
+- [x] Add an exercise measuring free intervals around a cancelled booking.
 - [ ] Compare two room allocation strategies on the same generated day.
 
 Use only generated inputs in [feedback](https://github.com/kamyarnaderi/ehrnext-visit-flow/issues/new?template=feedback.md).

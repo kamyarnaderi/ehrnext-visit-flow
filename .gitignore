@@ -6,6 +6,8 @@
 !/pyproject.toml
 !/ehrnext_flow/
 !/ehrnext_flow/*.py
+!/examples/
+!/examples/free_intervals.py
 !/tests/
 !/tests/test_*.py
 !/docs/
